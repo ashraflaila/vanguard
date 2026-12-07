@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VANGUARD | فريق أمن سيبراني وتطوير ويب</title>
+<meta name="description" content="فريق متخصص في الأمن السيبراني واختبار الاختراق وتطوير مواقع وأنظمة الويب.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><defs><linearGradient id='g' x1='65' y1='220' x2='335' y2='220' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='%234B10B8'/><stop offset='.5' stop-color='%23E50914'/><stop offset='1' stop-color='%23FF7B00'/></linearGradient></defs><g fill='url(%23g)'><path d='M85 45 200 160 315 45V110L200 225 85 110Z'/><path d='M155 215 200 260 245 215V275L200 320 155 275Z'/><path d='M70 135 122 187V308L200 375 278 308V187L330 135V185L316 199V325L200 422 84 325V199L70 185Z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<style>
+:root{--bg:#05031A;--pu:#4B10B8;--rd:#E50914;--or:#FF7B00;--mute:#A9A6C4;--line:rgba(255,255,255,.12);--g:linear-gradient(90deg,#4B10B8,#E50914,#FF7B00);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-width:none;-ms-overflow-style:none;max-width:100%;overflow-x:hidden}
+html::-webkit-scrollbar{display:none}
+body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:#fff;font-family:'Cairo',system-ui,sans-serif;line-height:1.75;overflow-x:hidden;position:relative}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* intro: blast-door reveal */
+#pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:visibility 0s 1.3s}
+#pre.done{visibility:hidden;pointer-events:none}
+#pre .hf{position:absolute;left:0;right:0;height:50.3%;transition:transform .9s .3s cubic-bezier(.76,0,.24,1)}
+#pre .t{top:0;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(75,16,184,.4),transparent),repeating-linear-gradient(90deg,rgba(139,92,246,.08) 0 1px,transparent 1px 60px),var(--bg)}
+#pre .m{bottom:0;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(229,9,20,.28),transparent),repeating-linear-gradient(90deg,rgba(139,92,246,.08) 0 1px,transparent 1px 60px),var(--bg)}
+#pre.done .t{transform:translateY(-101%)}#pre.done .m{transform:translateY(101%)}
+#pre .ln{display:none}
+#pre .pc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;transition:opacity .35s,transform .5s}
+#pre.done .pc{opacity:0;transform:scale(1.08)}
+#pre svg{width:128px;overflow:visible}
+#pre use{opacity:0;animation:asm .7s cubic-bezier(.2,.8,.2,1) forwards}
+#pre .a{--y:-8px;animation-delay:.12s}#pre .b{--y:4px;animation-delay:.2s}#pre .c{--y:8px;animation-delay:.28s}
+@keyframes asm{from{opacity:0;transform:translateY(var(--y)) scale(var(--s,1))}to{opacity:1;transform:none}}
+#pre .b{--s:1}
+#pre .pt{text-align:center;opacity:0;animation:fi .6s 1.2s forwards}
+#pre b{display:block;font-size:1.5rem;font-weight:900;letter-spacing:.3em;margin-inline-start:.3em;animation:ls 1s 1.2s ease-out backwards}
+@keyframes ls{from{letter-spacing:.8em}}
+#pre small{display:block;min-height:1.6em;font-size:.82rem;color:var(--mute)}
+#pre .pbar{width:190px;height:2px;background:var(--line);overflow:hidden;opacity:0;animation:fi .3s .5s forwards}
+#pre .pbar i{display:block;height:100%;background:var(--g);transform:scaleX(0);transform-origin:right;animation:pb 1.9s .5s cubic-bezier(.5,0,.2,1) forwards}
+[dir=ltr] #pre .pbar i{transform-origin:left}
+@keyframes fi{to{opacity:1}}
+@keyframes pb{to{transform:scaleX(1)}}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(5,3,26,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);transition:background .3s}
+header .wrap{display:flex;align-items:center;gap:24px;height:72px;transition:height .3s}
+header.sc .wrap{height:58px}
+#pg{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:right}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem;letter-spacing:.06em}
+.brand svg{width:30px;height:33px;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.brand:hover svg{transform:rotate(-6deg) scale(1.06);filter:drop-shadow(0 2px 6px rgba(255,123,0,.5))}
+nav{margin-inline-start:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{position:relative;display:block;padding:4px 14px;font-weight:600;font-size:.95rem;color:var(--mute);transition:color .2s}
+nav a::after{content:"";position:absolute;inset-inline:14px;bottom:-2px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+nav a:hover{color:#fff}nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:#fff}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;padding:12px 28px;border:1px solid var(--line);color:#fff;background:rgba(255,255,255,.05);cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:transform .2s,background .2s}
+.btn:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn.p{border:0;background:var(--g)}
+.btn.p::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.p:hover::after{left:130%}
+@media(max-width:820px){nav{display:none}header .btn{margin-inline-start:0}.lang{margin-inline-start:auto}}
+.lang{font:inherit;font-weight:700;font-size:.85rem;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px 14px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background .2s}
+.lang:hover{background:rgba(255,255,255,.12)}
+[dir=ltr] #pg,[dir=ltr] nav a::after,[dir=ltr] h2::after{transform-origin:left}
+[dir=ltr] .go:hover .ic{transform:translate(4px,-4px)}
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:80px 0 90px}
+.hero::before{content:"";position:absolute;top:34%;left:50%;width:min(620px,95vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--g);filter:blur(130px);opacity:.26;animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{opacity:.42;scale:1.08}}
+.floor{position:absolute;left:-20%;right:-20%;bottom:0;height:52%;background:repeating-linear-gradient(90deg,rgba(139,92,246,.35) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(139,92,246,.35) 0 1px,transparent 1px 70px);transform:perspective(420px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:flow 2.4s linear infinite}
+@keyframes flow{to{background-position:0 70px,0 70px}}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.stage{position:relative;width:clamp(230px,32vw,320px);aspect-ratio:1;margin-bottom:26px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spin 48s linear infinite}
+.ring.r2{inset:12%;border-color:rgba(255,123,0,.4);animation-duration:36s;animation-direction:reverse}
+.ring::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--or);box-shadow:0 0 14px var(--or)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tilt{position:relative;width:56%;transition:transform .35s ease-out;filter:drop-shadow(0 16px 28px rgba(229,9,20,.3))}
+#tilt svg{display:block;width:100%;overflow:visible;animation:emblemFloat 6s ease-in-out infinite}
+@keyframes emblemFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) rotate(1deg) scale(1.02);filter:drop-shadow(0 20px 34px rgba(255,123,0,.36))}}
+.lg .pp,.shock{transform-box:fill-box;transform-origin:center}
+.lg .pa{animation:xa 8s cubic-bezier(.7,0,.2,1) infinite}
+.lg .pb{animation:xb 8s cubic-bezier(.7,0,.2,1) infinite}
+.lg .pc{animation:xc 8s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes xa{0%,54%,62%{transform:none}56%{transform:translate(2px,-2px)}58%{transform:translate(-2px,2px)}60%{transform:translate(2px,0)}70%,82%{transform:translateY(-80px) rotate(-12deg)}88%{transform:translateY(-80px) rotate(180deg)}94%{transform:translateY(6px) rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes xc{0%,54%,62%{transform:none}56%{transform:translate(-2px,2px)}58%{transform:translate(2px,-2px)}60%{transform:translate(-2px,0)}70%,88%{transform:translateY(80px) scale(.92)}94%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes xb{0%,54%,62%{transform:none}70%,88%{transform:scale(1.7) rotate(180deg)}94%{transform:scale(.9) rotate(360deg)}100%{transform:rotate(360deg)}}
+.core{opacity:.2;animation:cg 8s ease-in-out infinite}
+#tilt .core{opacity:.36;animation:none}
+@keyframes cg{0%,54%{opacity:.2}62%,92%{opacity:1}100%{opacity:.2}}
+.sheen{animation:shn 8s ease-in-out infinite}
+.pa .sheen{animation-delay:.1s}.pb .sheen{animation-delay:.25s}.pc .sheen{animation-delay:.4s}
+#tilt .sheen{animation:homeSheen 12s ease-in-out infinite}
+#tilt .pa .sheen{animation-delay:.4s}#tilt .pb .sheen{animation-delay:.8s}#tilt .pc .sheen{animation-delay:0s}
+@keyframes shn{0%{transform:translateX(0)}28%,100%{transform:translateX(780px)}}
+@keyframes homeSheen{0%,8%{transform:translateX(0);opacity:0}12%{opacity:.28}28%,100%{transform:translateX(780px);opacity:0}}
+.shock{opacity:0;animation:sk 8s linear infinite}
+@keyframes sk{0%,92%{opacity:0;transform:scale(.4)}93%{opacity:.9}100%{opacity:0;transform:scale(6)}}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:5px 16px;margin-bottom:20px;font-size:.85rem;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04)}
+.chip i{width:8px;height:8px;border-radius:50%;background:#35e08a;box-shadow:0 0 10px #35e08a;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+h1{margin:0 0 18px;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.25;font-weight:900}
+h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-70deg);animation:wd .8s cubic-bezier(.2,.8,.2,1) calc(2.8s + var(--i)*.12s) forwards}
+@keyframes wd{to{opacity:1;transform:none}}
+.lead{max-width:56ch;margin:0 0 30px;color:var(--mute);font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:46px}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.025);padding:14px 0}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;font-weight:700;color:var(--mute);white-space:nowrap}
+.mq span::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:44px;background:var(--or);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:92px 0}
+section.alt{background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 16px),rgba(11,8,41,.6);border-block:1px solid var(--line)}
+h2{margin:0 0 10px;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;line-height:1.3}
+h2::after{content:"";display:block;width:64px;height:4px;margin-top:10px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .9s .3s cubic-bezier(.7,0,.2,1)}
+.v h2::after,h2.v::after{transform:scaleX(1)}
+.sub{margin:0 0 44px;max-width:60ch;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{--c:16px;position:relative;padding:28px;border:1px solid transparent;background:radial-gradient(300px circle at var(--mx,85%) var(--my,0%),rgba(255,123,0,.16),transparent 65%) padding-box,linear-gradient(160deg,#110e3a,#070521) padding-box,linear-gradient(135deg,#9aa0c8,#34375c 45%,#5b3fd0) border-box;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));transition:transform .3s}
+.card:hover{transform:translateY(-5px)}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:0 solid var(--or);transition:all .3s}
+.card::before{top:8px;left:8px;border-width:2px 0 0 2px}
+.card::after{bottom:8px;right:8px;border-width:0 2px 2px 0}
+.card:hover::before,.card:hover::after{width:22px;height:22px}
+.card h3{margin:16px 0 8px;font-size:1.25rem;font-weight:700}
+.card p{margin:0 0 16px;color:var(--mute);font-size:.95rem}
+.hex{display:grid;place-items:center;width:56px;height:56px;background:var(--g);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.hex .ic{width:26px;height:26px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.card:hover .hex{transform:rotate(60deg)}.card:hover .hex .ic{transform:rotate(-60deg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:.8rem;font-weight:600;padding:2px 12px;border-radius:99px;background:rgba(75,16,184,.28);border:1px solid rgba(139,92,246,.4)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about p{margin:0 0 16px;color:var(--mute);font-size:1.1rem;max-width:62ch}
+.about p:first-of-type{color:#fff;font-size:1.5rem;font-weight:700;line-height:1.6}
+.vals{display:grid;gap:14px}
+.vals div{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);background:rgba(255,255,255,.03);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.vals .hex{width:46px;height:46px}.vals .hex .ic{width:22px;height:22px}
+.vals b{display:block}.vals span{color:var(--mute);font-size:.92rem}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:30px}section{padding:64px 0}}
+.bar{display:flex;align-items:center;gap:6px;margin:-8px 0 14px;font-size:.78rem;color:var(--mute)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-inline-start:8px;direction:ltr}
+.proj{display:flex;flex-direction:column}
+.proj h3{margin-top:0;font-size:1.5rem;font-weight:900}
+.proj p{flex:1}
+.go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:16px;font-weight:700;color:var(--or)}
+.go .ic{width:18px;height:18px;transition:transform .3s}.go:hover .ic{transform:translate(-4px,-4px)}
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+input,textarea{font:inherit;color:#fff;background:#0b0829;border:1px solid var(--line);border-bottom:2px solid #4a4780;padding:12px 14px;width:100%;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:0;border-bottom-color:var(--or);box-shadow:0 8px 24px -10px rgba(255,123,0,.6)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+.msg{min-height:1.6em;margin:0;font-weight:600;font-size:.92rem}.msg.err{color:#ff8a80}.msg.ok{color:#5ee0a0}
+.clist{list-style:none;margin:0;padding:0;align-content:start}
+.clist a{display:flex;gap:14px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);font-weight:600;transition:padding .2s,color .2s}
+.clist li:first-child a{border-top:1px solid var(--line)}
+.clist a:hover{padding-inline-start:14px;color:var(--or)}
+footer{border-top:1px solid var(--line);background:#040214;padding:34px 0;text-align:center;color:var(--mute);font-size:.9rem}
+footer svg{width:34px;height:37px;display:block;margin:0 auto 10px}
+.leader{display:flex;align-items:center;gap:28px;margin-top:44px;padding:28px 32px;border:1px solid rgba(255,123,0,.45);background:linear-gradient(135deg,rgba(75,16,184,.28),rgba(229,9,20,.12));clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.leader .ph{flex:none;width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--g) border-box}
+.leader .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.leader small{display:block;font-size:.9rem;font-weight:700;color:var(--or)}
+.leader h3{margin:2px 0 2px;font-size:1.6rem;font-weight:900}
+.leader p{margin:0 0 14px;color:var(--mute)}
+.leader .site{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#fff;border-bottom:2px solid var(--or);padding-bottom:2px}
+.leader .site .ic{width:18px;height:18px;color:var(--or)}
+.leader .site:hover{color:var(--or)}
+@media(max-width:640px){.leader{flex-direction:column;text-align:center;padding:26px 20px}}
+.idcard{--c:18px;position:relative;margin-bottom:22px;padding:26px 24px 8px;border:1px solid transparent;background:radial-gradient(360px circle at var(--mx,80%) var(--my,0%),rgba(255,123,0,.22),transparent 60%) padding-box,linear-gradient(160deg,#150f45,#070521) padding-box,linear-gradient(135deg,#4B10B8,#E50914,#FF7B00) border-box;clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));transition:transform .25s ease-out;will-change:transform}
+.idcard::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(var(--sh,-120%));transition:transform .5s;pointer-events:none}
+.idcard:hover::before{--sh:120%}
+.idhead{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.idhead .ph{flex:none;position:relative;width:88px;height:88px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#4B10B8,#E50914,#FF7B00,#4B10B8);animation:spin 8s linear infinite}
+.idhead .ph img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid #0a0730;animation:spin 8s linear infinite reverse}
+.idhead .lg{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1b1458,#0a0730);animation:spin 8s linear infinite reverse}
+.idhead .lg svg{width:54%;height:auto;overflow:visible;filter:drop-shadow(0 4px 12px rgba(229,9,20,.5))}
+.idhead .lg svg{animation:lglow 3s ease-in-out infinite}
+@keyframes lglow{50%{filter:drop-shadow(0 4px 22px rgba(255,123,0,.8))}}
+.idhead .lg{overflow:hidden}
+.idhead .lg .shock,.idhead .lg [stroke],.idhead .lg g[fill="url(#mt)"]{display:none}
+.idhead .lg .core{animation-duration:6s}
+.idhead .lg .pa{animation:lxa 6s cubic-bezier(.7,0,.2,1) infinite}.idhead .lg .pb{animation:lxb 6s cubic-bezier(.7,0,.2,1) infinite}.idhead .lg .pc{animation:lxc 6s cubic-bezier(.7,0,.2,1) infinite}
+@keyframes lxa{0%,55%,100%{transform:none}66%,80%{transform:translateY(-34px) rotate(-5deg)}}
+@keyframes lxc{0%,55%,100%{transform:none}66%,80%{transform:translateY(34px)}}
+@keyframes lxb{0%,55%,100%{transform:none}66%,80%{transform:scale(1.35) rotate(90deg)}}
+.idhead small{display:block;font-size:.85rem;font-weight:700;color:var(--or)}
+.idhead h3{margin:0;font-size:1.5rem;font-weight:900;line-height:1.4}
+.idhead p{margin:0;color:var(--mute);font-size:.92rem}
+.idcard .clist a{border-bottom-color:rgba(255,255,255,.08)}.idcard .clist li:first-child a{border-top:0}.idcard .clist li:last-child a{border-bottom:0}
+.idcard .clist .ic{width:20px;height:20px;color:var(--or)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 600px at 88% -8%,rgba(75,16,184,.38),transparent 60%),radial-gradient(800px 640px at 2% 42%,rgba(229,9,20,.13),transparent 60%),radial-gradient(900px 700px at 72% 112%,rgba(255,123,0,.12),transparent 60%),radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.2px) 0 0/28px 28px}
+#net{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.nm{display:block;margin:16px 0 0;font-size:.85rem;font-weight:700;color:var(--or)}
+.nm+h3{margin-top:2px}
+.own{margin:0 0 14px;font-size:.9rem;color:var(--mute)}.own b{color:#fff}
+/* reveal: panel flips open */
+.rv{opacity:0;transform:perspective(800px) rotateX(-16deg) translateY(34px);transform-origin:top;transition:opacity .8s var(--d,0s),transform .8s var(--d,0s) cubic-bezier(.2,.8,.2,1)}
+.rv.v{opacity:1;transform:none}
+.card.rv.v{transition:opacity .8s var(--d,0s),transform .3s}
+#aura{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px;border-radius:50%;background:radial-gradient(circle,rgba(255,123,0,.09),rgba(75,16,184,.07) 45%,transparent 70%);pointer-events:none;z-index:1}
+@media(hover:none){#aura{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,h1 span,#pre use{opacity:1!important;transform:none!important}#pre{display:none}h2::after{transform:none}}
+</style>
+</head>
+<body class="lock">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="bg" x1="65" y1="220" x2="335" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4B10B8"/><stop offset=".5" stop-color="#E50914"/><stop offset="1" stop-color="#FF7B00"/></linearGradient>
+<path id="pa" d="M85 45 200 160 315 45V110L200 225 85 110Z"/>
+<path id="pb" d="M155 215 200 260 245 215V275L200 320 155 275Z"/>
+<path id="pc" d="M70 135 122 187V308L200 375 278 308V187L330 135V185L316 199V325L200 422 84 325V199L70 185Z"/>
+<symbol id="logo" viewBox="0 0 400 440"><g fill="url(#bg)"><use href="#pa"/><use href="#pb"/><use href="#pc"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5.5c0 4.5 3.2 8.2 8 9.5 4.8-1.3 8-5 8-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-6 6M12 11l6 6"/></symbol>
+<symbol id="i-ui" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7 0C6.2 2.8 5 3.2 5 3.2a5 5 0 0 0-.1 3.7A5.4 5.4 0 0 0 3.4 10.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-1 2.6V22"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+</defs></svg>
+
+<div id="pre" aria-hidden="true"><i class="hf t"></i><i class="hf m"></i>
+<div class="pc"><svg viewBox="0 0 400 440"><g fill="url(#bg)"><use href="#pa" class="a"/><use href="#pb" class="b"/><use href="#pc" class="c"/></g></svg>
+<div class="pt"><b>VANGUARD</b><small id="pst"></small></div><div class="pbar"><i></i></div></div></div>
+<div id="aura"></div>
+
+<header><div class="wrap">
+  <a class="brand" href="#home" aria-label="VANGUARD"><svg viewBox="0 0 400 440" aria-hidden="true"><use href="#logo"/></svg><span class="grad">VANGUARD</span></a>
+  <nav aria-label="القائمة الرئيسية"><ul>
+    <li><a href="#about">من نحن</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#team">الفريق</a></li><li><a href="#projects">مشاريعنا</a></li><li><a href="#contact">تواصل معنا</a></li>
+  </ul></nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+  <a class="btn p" href="#contact">ابدأ مشروعك</a>
+</div><div id="pg"></div></header>
+
+<main>
+<div id="home" class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="floor"></div><div class="wrap">
+  <div class="stage">
+    <div class="ring"></div><div class="ring r2"></div>
+    <div id="tilt"><svg viewBox="0 0 400 440" role="img" aria-label="شعار VANGUARD">
+<defs>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#8d93bd"/><stop offset=".7" stop-color="#e8eaff"/><stop offset="1" stop-color="#555a85"/></linearGradient>
+<linearGradient id="sh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="ca"><use href="#pa"/></clipPath><clipPath id="cb"><use href="#pb"/></clipPath><clipPath id="cc"><use href="#pc"/></clipPath>
+<filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g class="pp pc"><g fill="url(#bg)"><use href="#pc"/></g><use href="#pc" fill="none" stroke="url(#mt)" stroke-width="2.5"/><path d="M103 200V316L200 398 297 316V200" fill="none" stroke="url(#mt)" stroke-opacity=".55" stroke-width="1.5"/><g fill="url(#mt)"><circle cx="103" cy="240" r="4"/><circle cx="297" cy="240" r="4"/><circle cx="200" cy="398" r="4"/></g><g clip-path="url(#cc)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+<g class="pp pa"><g fill="url(#bg)"><use href="#pa"/></g><use href="#pa" fill="none" stroke="url(#mt)" stroke-width="2.5"/><g fill="url(#mt)"><circle cx="102" cy="88" r="4"/><circle cx="298" cy="88" r="4"/></g><g clip-path="url(#ca)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+<g class="pp pb"><use class="core" href="#pb" fill="#FF7B00" filter="url(#gl)"/><g fill="url(#bg)"><use href="#pb"/></g><use href="#pb" fill="none" stroke="url(#mt)" stroke-width="2.5"/><g clip-path="url(#cb)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+</svg></div>
+  </div>
+  <div class="chip"><i></i>فريق ناشئ بإمكانات عالية</div>
+  <h1><span style="--i:0">فريق</span> <span style="--i:1">يبني</span> <span style="--i:2">الأنظمة</span> <span class="grad" style="--i:3">ويحميها</span></h1>
+  <p class="lead">فريق جديد من مهندسين شباب بإمكانات عالية. نبني أنظمة ويب متينة ونفحصها بعقلية المخترق قبل أن يفعلها غيرنا، ونقدّم لك حماس البداية بجودة المحترفين.</p>
+  <div class="btns"><a class="btn p" href="#projects">شاهد مشاريعنا</a><a class="btn" href="#contact">تواصل معنا</a></div>
+</div></div>
+
+<div class="mq" dir="ltr" aria-hidden="true"><div>
+  <span>HTML</span><span>CSS</span><span>Bootstrap</span><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>MySQL</span><span>Oracle</span><span>Penetration Testing</span><span>Wireshark</span><span>Networking</span><span>Git</span><span>Cisco Packet Tracer</span>
+  <span>HTML</span><span>CSS</span><span>Bootstrap</span><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>MySQL</span><span>Oracle</span><span>Penetration Testing</span><span>Wireshark</span><span>Networking</span><span>Git</span><span>Cisco Packet Tracer</span>
+</div></div>
+
+<section id="about"><div class="wrap about">
+  <div class="rv">
+    <h2>من نحن</h2>
+    <p>فريق جديد وطموح بلا سقف. نحن مهندسو أمن سيبراني ومطوّرو ويب في بداية الطريق، لكن بإمكانات عالية وأسس تقنية متينة نبني بها أنظمة تعمل بسلاسة وتصمد أمام الهجمات.</p>
+    <p>نجمع خبرة الشبكات واختبار الاختراق مع تطوير الويب، فيخرج المشروع آمنًا من أول سطر برمجي لا بعد وقوع المشكلة، وبهندسة نظيفة تضمن أداءً مستقرًا تحت الضغط.</p>
+    <p>ما ينقصنا من سنوات الخبرة نعوّضه بالاجتهاد والتعلّم السريع والاهتمام بأدق التفاصيل. وخطوتنا القادمة: دمج الأمن السيبراني بالذكاء الاصطناعي.</p>
+  </div>
+  <div class="vals">
+    <div class="rv"><span class="hex"><svg class="ic"><use href="#i-lock"/></svg></span><p style="margin:0"><b>الأمان أولًا</b><span>درع أمني متكامل: نفحص كل نظام نبنيه كما يفحصه المهاجم، ونحصّن بياناتك قبل الإطلاق.</span></p></div>
+    <div class="rv"><span class="hex"><svg class="ic"><use href="#i-eye"/></svg></span><p style="margin:0"><b>وضوح في التنفيذ</b><span>تعرف في كل مرحلة ماذا أنجزنا وما التالي، بتواصل مباشر وبدون غموض.</span></p></div>
+    <div class="rv"><span class="hex"><svg class="ic"><use href="#i-loop"/></svg></span><p style="margin:0"><b>تعلّم مستمر</b><span>نطوّر أدواتنا وأساليبنا مع تطور التهديدات لنبقى دائمًا في الطليعة.</span></p></div>
+  </div>
+</div></section>
+
+<section id="services" class="alt"><div class="wrap">
+  <h2 class="rv">ما نقدّمه</h2>
+  <p class="sub rv">منظومة خدمات متكاملة من التصميم والتطوير إلى الفحص والحماية، مبنية بمعايير احترافية للنمو والتفوق.</p>
+  <div class="cards">
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-ui"/></svg></span><h3>تصميم وتطوير الويب</h3><p>مواقع ومنصات ويب سريعة وواضحة تعمل بسلاسة على كل الشاشات، بواجهات تترك انطباعًا لا يُنسى.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>Web Design</li><li>Web Development</li><li>Laravel</li></ul></div>
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-code"/></svg></span><h3>البرمجة والأنظمة</h3><p>أنظمة إدارة ومنصات قابلة للتوسع، مبنية على هندسة برمجية نظيفة وأسس متينة.</p><ul class="tags"><li>PHP</li><li>Java</li><li>JavaScript</li><li>SQL</li></ul></div>
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-shield"/></svg></span><h3>الأمن السيبراني</h3><p>اختبار اختراق وفحص ثغرات وتحليل شبكات لتحصين أنظمتك وحماية بياناتك الحساسة من التهديدات الرقمية.</p><ul class="tags"><li>Penetration Testing</li><li>Wireshark</li><li>Networking</li></ul></div>
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-db"/></svg></span><h3>قواعد البيانات</h3><p>تصميم وإدارة قواعد بيانات منظمة وآمنة، سريعة الاستجابة وموثوقة تحت الأحمال العالية.</p><ul class="tags"><li>MySQL</li><li>Oracle</li></ul></div>
+  </div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2 class="rv">الفريق</h2>
+  <p class="sub rv">مهندسون جدد بإمكانات عالية وأدوار متكاملة: كل عضو يغطي جانبًا من المشروع لنسلّمه آمنًا ومتقنًا من الفكرة حتى الإطلاق.</p>
+  <div class="cards">
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-shield"/></svg></span><b class="nm">المهندس عمر</b><h3>مهندس أمن سيبراني</h3><p>يفحص الأنظمة بعقلية المخترق، ويكشف الثغرات، ويضع خطط الحماية قبل أن تُستغل.</p><p class="own"><b>المسؤولية:</b> ملف الأمن والحماية: فحص الثغرات واختبار الاختراق وتقارير المخاطر.</p><ul class="tags"><li>Penetration Testing</li><li>Wireshark</li><li>Networking</li></ul></div>
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-db"/></svg></span><b class="nm">المهندس حسن</b><h3>مطوّر ويب (Back-end)</h3><p>يبني قلب النظام: المنطق البرمجي وقواعد البيانات والواجهات البرمجية بأداء عالٍ.</p><p class="own"><b>المسؤولية:</b> ملف الأنظمة الخلفية: المنطق البرمجي وقواعد البيانات والواجهات البرمجية.</p><ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li></ul></div>
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-ui"/></svg></span><b class="nm">المهندس محمد</b><h3>مصمم ومطوّر واجهات</h3><p>يحوّل الفكرة إلى واجهة جذابة وسهلة الاستخدام تعمل على كل الأجهزة.</p><p class="own"><b>المسؤولية:</b> ملف الواجهات والتصميم: تجربة المستخدم والتصميم المتجاوب مع كل الشاشات.</p><ul class="tags"><li>Web Design</li><li>JavaScript</li><li>HTML/CSS</li></ul></div>
+    <div class="card rv"><span class="hex"><svg class="ic"><use href="#i-net"/></svg></span><b class="nm">المهندس خالد</b><h3>مسؤول شبكات وأنظمة</h3><p>يجهّز البنية التحتية ويضمن استقرار الخدمات واستمراريتها.</p><p class="own"><b>المسؤولية:</b> ملف البنية التحتية: الشبكات والخوادم واستقرار الخدمات.</p><ul class="tags"><li>Networking</li><li>Cisco Packet Tracer</li><li>Oracle</li></ul></div>
+  </div>
+</div></section>
+
+<section id="projects" class="alt"><div class="wrap">
+  <h2 class="rv">مشاريعنا</h2>
+  <p class="sub rv">أنظمة حقيقية بُنيت لتُستخدم يوميًا.</p>
+  <div class="cards">
+    <article class="card proj rv"><h3>مختار</h3><p>نظام محاسبي يدير المبيعات والمشتريات والمصروفات، وحسابات الزبائن والموردين، وحركة الصندوق والحوالات في مكان واحد.</p><a class="go" href="https://mokhtar.infinityfreeapp.com/" target="_blank" rel="noopener">عرض مباشر<svg class="ic"><use href="#i-ext"/></svg></a></article>
+    <article class="card proj rv"><h3>أكاديمية مسار</h3><p>منصة تعليمية إلكترونية تسهّل التعلم وإدارة الدورات، وتجمع الطلاب والمدرسين والإدارة في بيئة واحدة.</p><a class="go" href="https://masar-academy.infinityfreeapp.com/" target="_blank" rel="noopener">عرض مباشر<svg class="ic"><use href="#i-ext"/></svg></a></article>
+    <article class="card proj rv"><h3>رَتِّل</h3><p>نظام لإدارة حلقات تحفيظ القرآن: متابعة الطلاب والمعلمين، تسجيل الحضور والتسميع، وتقارير ولوحات مخصّصة لكل دور.</p><a class="go" href="https://rattil.infinityfreeapp.com/" target="_blank" rel="noopener">عرض مباشر<svg class="ic"><use href="#i-ext"/></svg></a></article>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="rv">تواصل معنا</h2>
+  <p class="sub rv">أخبرنا عن فكرتك أو التحدي التقني الذي تواجهه، وسنرد عليك بأقرب وقت.</p>
+  <div class="contact">
+    <form id="f" class="rv" novalidate>
+      <label>الاسم<input name="n" autocomplete="name" required></label>
+      <label>البريد الإلكتروني<input name="e" type="email" autocomplete="email" required></label>
+      <label>الرسالة<textarea name="m" required></textarea></label>
+      <input name="h" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button class="btn p" type="submit">أرسل الرسالة</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="rv"><div class="idcard" id="idc">
+      <div class="idhead"><div class="ph"><div class="lg"><svg viewBox="0 0 400 440" role="img" aria-label="شعار VANGUARD"><circle class="shock" cx="200" cy="230" r="40" fill="none" stroke="#FF7B00" stroke-width="3"/>
+<g class="pp pc"><g fill="url(#bg)"><use href="#pc"/></g><use href="#pc" fill="none" stroke="url(#mt)" stroke-width="2.5"/><path d="M103 200V316L200 398 297 316V200" fill="none" stroke="url(#mt)" stroke-opacity=".55" stroke-width="1.5"/><g fill="url(#mt)"><circle cx="103" cy="240" r="4"/><circle cx="297" cy="240" r="4"/><circle cx="200" cy="398" r="4"/></g><g clip-path="url(#cc)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+<g class="pp pa"><g fill="url(#bg)"><use href="#pa"/></g><use href="#pa" fill="none" stroke="url(#mt)" stroke-width="2.5"/><g fill="url(#mt)"><circle cx="102" cy="88" r="4"/><circle cx="298" cy="88" r="4"/></g><g clip-path="url(#ca)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+<g class="pp pb"><use class="core" href="#pb" fill="#FF7B00" filter="url(#gl)"/><g fill="url(#bg)"><use href="#pb"/></g><use href="#pb" fill="none" stroke="url(#mt)" stroke-width="2.5"/><g clip-path="url(#cb)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+</svg></div></div><div><small>قائد الفريق</small><h3>المهندس أشرف</h3><p>مهندس أمن سيبراني ومطوّر ويب</p></div></div>
+      <ul class="clist">
+        <li><a href="https://wa.me/972594793940" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>تواصل معي عبر واتساب</span></a></li>
+        <li><a href="mailto:ashraflaila184@gmail.com"><svg class="ic"><use href="#i-mail"/></svg><span>راسلني على البريد الإلكتروني</span></a></li>
+       <li><a href="ashraf.html"><svg class="ic"><use href="#i-globe"/></svg><span>ملفي الشخصي (Portfolio)</span></a></li>
+      </ul>
+    </div></div>
+  </div>
+</div></section>
+</main>
+
+<footer><svg viewBox="0 0 400 440" aria-hidden="true"><use href="#logo"/></svg>© 2026 VANGUARD. جميع الحقوق محفوظة.</footer>
+
+<script>
+var $=function(s){return[].slice.call(document.querySelectorAll(s))},pre=document.getElementById('pre');
+var t0=performance.now(),pst=document.getElementById('pst');
+function go(){if(pre.classList.contains('done'))return;pre.classList.add('done');document.body.classList.remove('lock');setTimeout(function(){pre.style.display='none'},1500)}
+function st(i){var en=document.documentElement.lang==='en';pst.textContent=(en?['Initializing secure environment','Running system checks','VANGUARD is ready']:['تهيئة البيئة الآمنة','فحص الأنظمة','VANGUARD جاهز'])[i]}
+setTimeout(function(){st(0)},200);setTimeout(function(){st(1)},1100);setTimeout(function(){st(2)},1900);
+pre.addEventListener('click',go);
+addEventListener('load',function(){setTimeout(go,Math.max(0,2500-(performance.now()-t0)))});setTimeout(go,4500);
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}})},{threshold:.15});
+$('.rv').forEach(function(e){var i=[].indexOf.call(e.parentNode.children,e);e.style.setProperty('--d',(i%4)*.1+'s');io.observe(e)});
+var hd=document.querySelector('header'),pg=document.getElementById('pg'),ln=$('nav a');
+addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>20);pg.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'},{passive:true});
+var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)ln.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+$('section[id]').forEach(function(s){so.observe(s)});
+var au=document.getElementById('aura'),tl=document.getElementById('tilt');
+document.addEventListener('mousemove',function(e){
+  au.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+  var c=e.target.closest&&e.target.closest('.card');
+  if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}
+  tl.style.transform='perspective(800px) rotateY('+(e.clientX/innerWidth-.5)*8+'deg) rotateX('+(.5-e.clientY/innerHeight)*6+'deg)';
+},{passive:true});
+document.addEventListener('mouseleave',function(){tl.style.transform=''});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,m=document.getElementById('msg'),bt=f.querySelector('button'),en=document.documentElement.lang==='en',
+  ok=f.n.value.trim()&&f.m.value.trim()&&/^\S+@\S+\.\S+$/.test(f.e.value);
+  if(!ok){m.className='msg err';m.textContent=en?'Please fill in all fields with a valid email.':'يرجى تعبئة جميع الحقول وكتابة بريد إلكتروني صحيح.';return}
+  if(f.h.value)return;
+  var lbl=bt.textContent;bt.disabled=true;bt.textContent=en?'Sending...':'جارٍ الإرسال...';m.className='msg';m.textContent='';
+  fetch('https://formsubmit.co/ajax/ashraflaila184@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:f.n.value.trim(),email:f.e.value.trim(),message:f.m.value.trim(),_subject:'رسالة جديدة من موقع VANGUARD',_template:'table',_captcha:'false'})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok||!(d.success===true||d.success==='true'))throw 0})})
+  .then(function(){m.className='msg ok';m.textContent=en?'Message received. We’ll get back to you soon.':'وصلتنا رسالتك، سنتواصل معك قريبًا.';f.reset()})
+  .catch(function(){m.className='msg err';m.textContent=en?'Could not send your message. Please try again or email ashraflaila184@gmail.com.':'تعذّر إرسال الرسالة. حاول مرة أخرى أو راسلنا على ashraflaila184@gmail.com.'})
+  .then(function(){bt.disabled=false;bt.textContent=lbl});
+});
+var lgx=document.querySelector('.lg');if(lgx)lgx.addEventListener('click',function(){lgx.getAnimations({subtree:true}).forEach(function(a){if(a.effect&&a.effect.getTiming().duration===6000)a.currentTime=3300})});
+var idc=document.getElementById('idc');
+if(idc&&matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+  idc.addEventListener('mousemove',function(e){var r=idc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    idc.style.transform='perspective(900px) rotateY('+x*12+'deg) rotateX('+-y*12+'deg)';idc.style.setProperty('--mx',e.clientX-r.left+'px');idc.style.setProperty('--my',e.clientY-r.top+'px')});
+  idc.addEventListener('mouseleave',function(){idc.style.transform=''});
+}
+var D={"المهندس عمر":"Eng. Omar","المهندس حسن":"Eng. Hassan","المهندس محمد":"Eng. Mohammed","المهندس خالد":"Eng. Khaled","اسم المهندس":"Engineer name","المسؤولية:":"Responsibility:","ملف الأمن والحماية: فحص الثغرات واختبار الاختراق وتقارير المخاطر.":"Security & protection file: vulnerability scanning, penetration testing and risk reports.","ملف الأنظمة الخلفية: المنطق البرمجي وقواعد البيانات والواجهات البرمجية.":"Back-end file: application logic, databases and APIs.","ملف الواجهات والتصميم: تجربة المستخدم والتصميم المتجاوب مع كل الشاشات.":"Interface & design file: user experience and responsive design for every screen.","ملف البنية التحتية: الشبكات والخوادم واستقرار الخدمات.":"Infrastructure file: networks, servers and service stability.","تواصل معي عبر واتساب":"Message me on WhatsApp","راسلني على البريد الإلكتروني":"Email me","زيارة موقعي الشخصي":"Visit my personal website","المهندس أشرف":"Eng. Ashraf","قائد الفريق":"Team Leader","المهندس أشرف أبو ليلة":"Eng. Ashraf Abu Laila","مهندس أمن سيبراني ومطوّر ويب":"Cybersecurity Engineer & Web Developer","من نحن":"About us","خدماتنا":"Services","الفريق":"Team","مشاريعنا":"Projects","تواصل معنا":"Contact us","ابدأ مشروعك":"Start a project","فريق ناشئ بإمكانات عالية":"A new team with high potential","فريق":"A team","يبني":"that builds","الأنظمة":"systems","ويحميها":"and secures them","فريق جديد من مهندسين شباب بإمكانات عالية. نبني أنظمة ويب متينة ونفحصها بعقلية المخترق قبل أن يفعلها غيرنا، ونقدّم لك حماس البداية بجودة المحترفين.":"A new team of young engineers with high capabilities. We build solid web systems and test them with an attacker’s mindset before anyone else does, bringing you the drive of a fresh start with professional quality.","شاهد مشاريعنا":"View our projects","مشاريع حيّة":"Live projects","مجالات تخصص":"Fields of expertise","تقنية نتقنها":"Technologies","فريق جديد وطموح بلا سقف. نحن مهندسو أمن سيبراني ومطوّرو ويب في بداية الطريق، لكن بإمكانات عالية وأسس تقنية متينة نبني بها أنظمة تعمل بسلاسة وتصمد أمام الهجمات.":"A new team with unlimited ambition. We are cybersecurity engineers and web developers at the start of our journey, with high capabilities and solid technical foundations that let us build systems that run smoothly and withstand attacks.","نجمع خبرة الشبكات واختبار الاختراق مع تطوير الويب، فيخرج المشروع آمنًا من أول سطر برمجي لا بعد وقوع المشكلة، وبهندسة نظيفة تضمن أداءً مستقرًا تحت الضغط.":"We combine networking and penetration testing expertise with web development, so projects are secure from the first line of code, not after something goes wrong, with clean engineering that stays stable under load.","ما ينقصنا من سنوات الخبرة نعوّضه بالاجتهاد والتعلّم السريع والاهتمام بأدق التفاصيل. وخطوتنا القادمة: دمج الأمن السيبراني بالذكاء الاصطناعي.":"What we lack in years of experience we make up for with hard work, fast learning and attention to the smallest details. Our next step: bringing cybersecurity and artificial intelligence together.","الأمان أولًا":"Security first","درع أمني متكامل: نفحص كل نظام نبنيه كما يفحصه المهاجم، ونحصّن بياناتك قبل الإطلاق.":"A complete security shield: we test every system we build the way an attacker would, and harden your data before launch.","وضوح في التنفيذ":"Clear delivery","تعرف في كل مرحلة ماذا أنجزنا وما التالي، بتواصل مباشر وبدون غموض.":"At every stage you know what we finished and what comes next, with direct communication and no guesswork.","تعلّم مستمر":"Always learning","نطوّر أدواتنا وأساليبنا مع تطور التهديدات لنبقى دائمًا في الطليعة.":"We evolve our tools and methods as threats evolve, so we always stay at the front.","ما نقدّمه":"What we offer","منظومة خدمات متكاملة من التصميم والتطوير إلى الفحص والحماية، مبنية بمعايير احترافية للنمو والتفوق.":"An end-to-end range of services, from design and development to testing and protection, built to professional standards for growth and excellence.","تصميم وتطوير الويب":"Web design & development","مواقع ومنصات ويب سريعة وواضحة تعمل بسلاسة على كل الشاشات، بواجهات تترك انطباعًا لا يُنسى.":"Fast, clear websites and platforms that run smoothly on every screen, with interfaces that leave a lasting impression.","البرمجة والأنظمة":"Programming & systems","أنظمة إدارة ومنصات قابلة للتوسع، مبنية على هندسة برمجية نظيفة وأسس متينة.":"Scalable management systems and platforms built on clean engineering and solid foundations.","الأمن السيبراني":"Cybersecurity","اختبار اختراق وفحص ثغرات وتحليل شبكات لتحصين أنظمتك وحماية بياناتك الحساسة من التهديدات الرقمية.":"Penetration testing, vulnerability scanning and network analysis to harden your systems and protect sensitive data from digital threats.","قواعد البيانات":"Databases","تصميم وإدارة قواعد بيانات منظمة وآمنة، سريعة الاستجابة وموثوقة تحت الأحمال العالية.":"Design and management of organized, secure databases that respond fast and stay reliable under heavy load.","مهندسون جدد بإمكانات عالية وأدوار متكاملة: كل عضو يغطي جانبًا من المشروع لنسلّمه آمنًا ومتقنًا من الفكرة حتى الإطلاق.":"New engineers with high capabilities and complementary roles: each member covers a part of the project so we deliver it secure and polished from idea to launch.","مهندس أمن سيبراني":"Cybersecurity engineer","يفحص الأنظمة بعقلية المخترق، ويكشف الثغرات، ويضع خطط الحماية قبل أن تُستغل.":"Tests systems with an attacker’s mindset, finds vulnerabilities and plans protection before they are exploited.","مطوّر ويب (Back-end)":"Web developer (Back-end)","يبني قلب النظام: المنطق البرمجي وقواعد البيانات والواجهات البرمجية بأداء عالٍ.":"Builds the core of the system: the logic, databases and APIs, with high performance.","مصمم ومطوّر واجهات":"UI designer & developer","يحوّل الفكرة إلى واجهة جذابة وسهلة الاستخدام تعمل على كل الأجهزة.":"Turns an idea into an attractive, easy-to-use interface that works on every device.","مسؤول شبكات وأنظمة":"Network & systems admin","يجهّز البنية التحتية ويضمن استقرار الخدمات واستمراريتها.":"Prepares the infrastructure and keeps services stable and running.","أنظمة حقيقية بُنيت لتُستخدم يوميًا.":"Real systems built for daily use.","مختار":"Mokhtar","نظام محاسبي يدير المبيعات والمشتريات والمصروفات، وحسابات الزبائن والموردين، وحركة الصندوق والحوالات في مكان واحد.":"An accounting system that manages sales, purchases and expenses, customer and supplier accounts, and cash box movements and transfers in one place.","أكاديمية مسار":"Masar Academy","منصة تعليمية إلكترونية تسهّل التعلم وإدارة الدورات، وتجمع الطلاب والمدرسين والإدارة في بيئة واحدة.":"An online learning platform that simplifies learning and course management, bringing students, teachers and administrators into one environment.","رَتِّل":"Rattil","نظام لإدارة حلقات تحفيظ القرآن: متابعة الطلاب والمعلمين، تسجيل الحضور والتسميع، وتقارير ولوحات مخصّصة لكل دور.":"A system for managing Quran memorization circles: following up students and teachers, recording attendance and recitation, with dedicated dashboards and reports for each role.","عرض مباشر":"Live demo","أخبرنا عن فكرتك أو التحدي التقني الذي تواجهه، وسنرد عليك بأقرب وقت.":"Tell us about your idea or the technical challenge you face, and we’ll reply as soon as possible.","الاسم":"Name","البريد الإلكتروني":"Email","الرسالة":"Message","أرسل الرسالة":"Send message","© 2026 VANGUARD. جميع الحقوق محفوظة.":"© 2026 VANGUARD. All rights reserved."},orig=new Map(),btn=document.getElementById('lang'),md=document.querySelector('meta[name=description]');
+function setLang(l){var en=l==='en',h=document.documentElement,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,o,t;
+  h.lang=l;h.dir=en?'ltr':'rtl';
+  while(n=w.nextNode()){
+    if(!orig.has(n)){t=n.nodeValue.trim();if(D[t])orig.set(n,{a:n.nodeValue,e:n.nodeValue.replace(t,D[t])})}
+    o=orig.get(n);if(o)n.nodeValue=en?o.e:o.a}
+  document.title=en?'VANGUARD | Cybersecurity & Web Development Team':'VANGUARD | فريق أمن سيبراني وتطوير ويب';
+  if(md)md.content=en?'A team specialized in cybersecurity, penetration testing and web development.':'فريق متخصص في الأمن السيبراني واختبار الاختراق وتطوير مواقع وأنظمة الويب.';
+  document.querySelector('nav').setAttribute('aria-label',en?'Main menu':'القائمة الرئيسية');
+  document.getElementById('msg').textContent='';
+  btn.textContent=en?'عربي':'EN';
+  try{localStorage.setItem('site-language',l)}catch(e){}}
+btn.addEventListener('click',function(){setLang(document.documentElement.lang==='en'?'ar':'en')});
+try{var savedLanguage=localStorage.getItem('site-language')||(localStorage.getItem('lang')==='en'?'en':null);setLang(savedLanguage==='ar'?'ar':'en')}catch(e){setLang('en')}
+
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),hero=c.parentNode,N=[],W,H,dpr=Math.min(devicePixelRatio||1,2),mx=-999,my=-999,run=true,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(70,Math.round(W*H/15000));N=[];for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.8})}
+function draw(){x.clearRect(0,0,W,H);var i,j,a,b,d,L=130;
+  for(i=0;i<N.length;i++){a=N[i];if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+    for(j=i+1;j<N.length;j++){b=N[j];d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){x.strokeStyle='rgba(139,92,246,'+(1-d/L)*.38+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+    d=Math.hypot(a.x-mx,a.y-my);if(d<170){x.strokeStyle='rgba(255,123,0,'+(1-d/170)*.55+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}
+    x.fillStyle=d<170?'rgba(255,150,40,.9)':'rgba(190,170,255,.65)';x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fill()}
+  if(run&&!still)requestAnimationFrame(draw)}
+size();draw();
+addEventListener('resize',function(){size();if(still)draw()});
+hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+hero.addEventListener('mouseleave',function(){mx=my=-999});
+new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run&&!still){run=true;draw()}run=v}).observe(hero);
+})();
+</script>
+</body>
+</html>

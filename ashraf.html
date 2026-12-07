@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المهندس أشرف أبو ليلة | قائد فريق VANGUARD</title>
+<meta name="description" content="المهندس أشرف أبو ليلة، مهندس أمن سيبراني ومطوّر ويب، قائد فريق VANGUARD.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 440'><defs><linearGradient id='g' x1='65' y1='220' x2='335' y2='220' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='%234B10B8'/><stop offset='.5' stop-color='%23E50914'/><stop offset='1' stop-color='%23FF7B00'/></linearGradient></defs><g fill='url(%23g)'><path d='M85 45 200 160 315 45V110L200 225 85 110Z'/><path d='M155 215 200 260 245 215V275L200 320 155 275Z'/><path d='M70 135 122 187V308L200 375 278 308V187L330 135V185L316 199V325L200 422 84 325V199L70 185Z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<style>
+:root{--bg:#05031A;--pu:#4B10B8;--rd:#E50914;--or:#FF7B00;--mute:#A9A6C4;--line:rgba(255,255,255,.12);--g:linear-gradient(90deg,#4B10B8,#E50914,#FF7B00);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-width:none;-ms-overflow-style:none;max-width:100%;overflow-x:hidden}
+html::-webkit-scrollbar{display:none}
+body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:#fff;font-family:'Cairo',system-ui,sans-serif;line-height:1.75;overflow-x:hidden;position:relative}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(5,3,26,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);transition:background .3s}
+header .wrap{display:flex;align-items:center;gap:24px;height:72px;transition:height .3s}
+header.sc .wrap{height:58px}
+#pg{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:right}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem;letter-spacing:.06em}
+.brand svg{width:30px;height:33px;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.brand:hover svg{transform:rotate(-6deg) scale(1.06);filter:drop-shadow(0 2px 6px rgba(255,123,0,.5))}
+nav{margin-inline-start:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{position:relative;display:block;padding:4px 14px;font-weight:600;font-size:.95rem;color:var(--mute);transition:color .2s}
+nav a::after{content:"";position:absolute;inset-inline:14px;bottom:-2px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+nav a:hover{color:#fff}nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:#fff}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;padding:12px 28px;border:1px solid var(--line);color:#fff;background:rgba(255,255,255,.05);cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:transform .2s,background .2s}
+.btn:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn.p{border:0;background:var(--g)}
+.btn.p::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.p:hover::after{left:130%}
+@media(max-width:820px){nav{display:none}header .btn{margin-inline-start:0}.lang{margin-inline-start:auto}}
+.lang{font:inherit;font-weight:700;font-size:.85rem;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px 14px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background .2s}
+.lang:hover{background:rgba(255,255,255,.12)}
+[dir=ltr] #pg,[dir=ltr] nav a::after,[dir=ltr] h2::after{transform-origin:left}
+[dir=ltr] .go:hover .ic{transform:translate(4px,-4px)}
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:80px 0 90px}
+.hero::before{content:"";position:absolute;top:34%;left:50%;width:min(620px,95vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--g);filter:blur(130px);opacity:.26;animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{opacity:.42;scale:1.08}}
+.floor{position:absolute;left:-20%;right:-20%;bottom:0;height:52%;background:repeating-linear-gradient(90deg,rgba(139,92,246,.35) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(139,92,246,.35) 0 1px,transparent 1px 70px);transform:perspective(420px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:flow 2.4s linear infinite}
+@keyframes flow{to{background-position:0 70px,0 70px}}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.stage{position:relative;width:clamp(220px,30vw,290px);aspect-ratio:1;margin-bottom:26px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spin 48s linear infinite}
+.ring.r2{inset:12%;border-color:rgba(255,123,0,.4);animation-duration:36s;animation-direction:reverse}
+.ring::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--or);box-shadow:0 0 14px var(--or)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tilt{position:relative;width:54%;transition:transform .35s ease-out;filter:drop-shadow(0 16px 28px rgba(229,9,20,.3))}
+#tilt svg{display:block;width:100%;overflow:visible;animation:emblemFloat 6s ease-in-out infinite}
+@keyframes emblemFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) rotate(1deg) scale(1.02);filter:drop-shadow(0 20px 34px rgba(255,123,0,.36))}}
+.core{opacity:.36}
+.sheen{animation:shn 12s ease-in-out infinite}
+.pa .sheen{animation-delay:.4s}.pb .sheen{animation-delay:.8s}.pc .sheen{animation-delay:0s}
+@keyframes shn{0%,8%{transform:translateX(0);opacity:0}12%{opacity:.28}28%,100%{transform:translateX(780px);opacity:0}}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:5px 16px;margin-bottom:20px;font-size:.85rem;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.04)}
+.chip i{width:8px;height:8px;border-radius:50%;background:#35e08a;box-shadow:0 0 10px #35e08a;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+h1{margin:0 0 12px;font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.25;font-weight:900}
+h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-70deg);animation:wd .8s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i)*.12s) forwards}
+@keyframes wd{to{opacity:1;transform:none}}
+.role{margin:0 0 16px;font-size:1.2rem;font-weight:700;color:var(--or)}
+.lead{max-width:56ch;margin:0 0 30px;color:var(--mute);font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.025);padding:14px 0}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;font-weight:700;color:var(--mute);white-space:nowrap}
+.mq span::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:44px;background:var(--or);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:92px 0}
+section.alt{background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 16px),rgba(11,8,41,.6);border-block:1px solid var(--line)}
+h2{margin:0 0 10px;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;line-height:1.3}
+h2::after{content:"";display:block;width:64px;height:4px;margin-top:10px;background:var(--g);transform:scaleX(0);transform-origin:right;transition:transform .9s .3s cubic-bezier(.7,0,.2,1)}
+.v h2::after,h2.v::after{transform:scaleX(1)}
+.sub{margin:0 0 44px;max-width:60ch;color:var(--mute)}
+.hex{display:grid;place-items:center;width:56px;height:56px;background:var(--g);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);transition:transform .6s cubic-bezier(.3,1.4,.5,1);flex:none}
+.hex .ic{width:26px;height:26px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:.82rem;font-weight:600;padding:2px 12px;border-radius:99px;background:rgba(75,16,184,.28);border:1px solid rgba(139,92,246,.4)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about p{margin:0 0 16px;color:var(--mute);font-size:1.1rem;max-width:62ch}
+.about p:first-of-type{color:#fff;font-size:1.5rem;font-weight:700;line-height:1.6}
+.about h3{margin:28px 0 12px;font-size:1.15rem}
+.vals{display:grid;gap:14px}
+.vals>div{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);background:rgba(255,255,255,.03);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:transform .3s}
+.vals>div:hover{transform:translateY(-4px)}
+.vals>div:hover .hex{transform:rotate(60deg)}.vals>div:hover .hex .ic{transform:rotate(-60deg)}
+.vals .lead-card{border-color:rgba(255,123,0,.5);background:linear-gradient(135deg,rgba(75,16,184,.3),rgba(229,9,20,.14))}
+.vals .hex{width:46px;height:46px}.vals .hex .ic{width:22px;height:22px}
+.vals b{display:block;color:#fff;font-size:1.05rem}.vals span{color:var(--mute);font-size:.92rem}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:30px}section{padding:64px 0}}
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+input,textarea{font:inherit;color:#fff;background:#0b0829;border:1px solid var(--line);border-bottom:2px solid #4a4780;padding:12px 14px;width:100%;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{outline:0;border-bottom-color:var(--or);box-shadow:0 8px 24px -10px rgba(255,123,0,.6)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+.msg{min-height:1.6em;margin:0;font-weight:600;font-size:.92rem}.msg.err{color:#ff8a80}.msg.ok{color:#5ee0a0}
+.clist{list-style:none;margin:0;padding:0;align-content:start}
+.clist a{display:flex;gap:14px;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);font-weight:600;transition:padding .2s,color .2s}
+.clist li:first-child a{border-top:1px solid var(--line)}
+.clist a:hover{padding-inline-start:14px;color:var(--or)}
+.clist .ic{color:var(--or)}
+footer{border-top:1px solid var(--line);background:#040214;padding:34px 0;text-align:center;color:var(--mute);font-size:.9rem}
+footer svg{width:34px;height:37px;display:block;margin:0 auto 10px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 600px at 88% -8%,rgba(75,16,184,.38),transparent 60%),radial-gradient(800px 640px at 2% 42%,rgba(229,9,20,.13),transparent 60%),radial-gradient(900px 700px at 72% 112%,rgba(255,123,0,.12),transparent 60%),radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.2px) 0 0/28px 28px}
+#net{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+/* reveal: panel flips open */
+.rv{opacity:0;transform:perspective(800px) rotateX(-16deg) translateY(34px);transform-origin:top;transition:opacity .8s var(--d,0s),transform .8s var(--d,0s) cubic-bezier(.2,.8,.2,1)}
+.rv.v{opacity:1;transform:none}
+#aura{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px;border-radius:50%;background:radial-gradient(circle,rgba(255,123,0,.09),rgba(75,16,184,.07) 45%,transparent 70%);pointer-events:none;z-index:1}
+@media(hover:none){#aura{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,h1 span{opacity:1!important;transform:none!important}h2::after{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="bg" x1="65" y1="220" x2="335" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4B10B8"/><stop offset=".5" stop-color="#E50914"/><stop offset="1" stop-color="#FF7B00"/></linearGradient>
+<path id="pa" d="M85 45 200 160 315 45V110L200 225 85 110Z"/>
+<path id="pb" d="M155 215 200 260 245 215V275L200 320 155 275Z"/>
+<path id="pc" d="M70 135 122 187V308L200 375 278 308V187L330 135V185L316 199V325L200 422 84 325V199L70 185Z"/>
+<symbol id="logo" viewBox="0 0 400 440"><g fill="url(#bg)"><use href="#pa"/><use href="#pb"/><use href="#pc"/></g></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7 0C6.2 2.8 5 3.2 5 3.2a5 5 0 0 0-.1 3.7A5.4 5.4 0 0 0 3.4 10.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-1 2.6V22"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+</defs></svg>
+
+<div id="aura"></div>
+
+<header><div class="wrap">
+  <a class="brand" href="index.html" aria-label="VANGUARD"><svg viewBox="0 0 400 440" aria-hidden="true"><use href="#logo"/></svg><span class="grad">VANGUARD</span></a>
+  <nav aria-label="القائمة الرئيسية"><ul>
+    <li><a href="index.html" data-i="n_home">الرئيسية</a></li>
+    <li><a href="#about" data-i="n_about">نبذة عني</a></li>
+    <li><a href="#contact" data-i="n_contact">تواصل معي</a></li>
+  </ul></nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+  <a class="btn p" href="#contact" data-i="cta">تواصل معي</a>
+</div><div id="pg"></div></header>
+
+<main>
+<div id="home" class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="floor"></div><div class="wrap">
+  <div class="stage">
+    <div class="ring"></div><div class="ring r2"></div>
+    <div id="tilt"><svg viewBox="0 0 400 440" role="img" aria-label="شعار VANGUARD">
+<defs>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#8d93bd"/><stop offset=".7" stop-color="#e8eaff"/><stop offset="1" stop-color="#555a85"/></linearGradient>
+<linearGradient id="sh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="ca"><use href="#pa"/></clipPath><clipPath id="cb"><use href="#pb"/></clipPath><clipPath id="cc"><use href="#pc"/></clipPath>
+<filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<g class="pp pc"><g fill="url(#bg)"><use href="#pc"/></g><use href="#pc" fill="none" stroke="url(#mt)" stroke-width="2.5"/><path d="M103 200V316L200 398 297 316V200" fill="none" stroke="url(#mt)" stroke-opacity=".55" stroke-width="1.5"/><g fill="url(#mt)"><circle cx="103" cy="240" r="4"/><circle cx="297" cy="240" r="4"/><circle cx="200" cy="398" r="4"/></g><g clip-path="url(#cc)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+<g class="pp pa"><g fill="url(#bg)"><use href="#pa"/></g><use href="#pa" fill="none" stroke="url(#mt)" stroke-width="2.5"/><g fill="url(#mt)"><circle cx="102" cy="88" r="4"/><circle cx="298" cy="88" r="4"/></g><g clip-path="url(#ca)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+<g class="pp pb"><use class="core" href="#pb" fill="#FF7B00" filter="url(#gl)"/><g fill="url(#bg)"><use href="#pb"/></g><use href="#pb" fill="none" stroke="url(#mt)" stroke-width="2.5"/><g clip-path="url(#cb)"><g transform="skewX(-20)"><rect class="sheen" x="-160" y="0" width="70" height="440" fill="url(#sh)"/></g></g></g>
+</svg></div>
+  </div>
+  <div class="chip"><i></i><span data-i="chip">قائد فريق VANGUARD</span></div>
+  <h1 id="h1" data-i="name">المهندس أشرف أبو ليلة</h1>
+  <p class="role" data-i="role">مهندس أمن سيبراني ومطوّر ويب</p>
+  <p class="lead" data-i="lead">أدرس كيف تنهار الأنظمة لأساعد في بناء أنظمة أقوى. اهتمامي في الأمن السيبراني واختبار الاختراق وتطوير البرمجيات.</p>
+  <div class="btns"><a class="btn p" href="#contact" data-i="cta">تواصل معي</a><a class="btn" href="index.html" data-i="back">فريق VANGUARD</a></div>
+</div></div>
+
+<div class="mq" dir="ltr" aria-hidden="true"><div>
+  <span>Cybersecurity</span><span>Penetration Testing</span><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>MySQL</span><span>Oracle</span><span>Wireshark</span><span>Networking</span><span>Git</span>
+  <span>Cybersecurity</span><span>Penetration Testing</span><span>PHP</span><span>Laravel</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>MySQL</span><span>Oracle</span><span>Wireshark</span><span>Networking</span><span>Git</span>
+</div></div>
+
+<section id="about"><div class="wrap about">
+  <div class="rv">
+    <h2 data-i="n_about">نبذة عني</h2>
+    <p data-i="a1">مهندس أمن سيبراني، أمتلك أساسًا في الشبكات وتطوير البرمجيات.</p>
+    <p data-i="a2">أطوّر مهاراتي في اختبار الاختراق وتطوير الويب الآمن، وأبحث عن فرص تدريب وعمل في مجال الأمن السيبراني.</p>
+    <p data-i="a3">وهدفي القادم الجمع بين الأمن والذكاء الاصطناعي.</p>
+    <h3 data-i="int">الاهتمامات</h3>
+    <ul class="tags"><li>Cybersecurity</li><li>Penetration Testing</li><li>Software Development</li><li>Networking</li><li>Artificial Intelligence</li></ul>
+  </div>
+  <div class="vals">
+    <div class="rv lead-card"><span class="hex"><svg class="ic"><use href="#i-flag"/></svg></span><p style="margin:0"><b data-i="l1">قائد فريق VANGUARD</b><span data-i="l2">أقود فريقًا متخصصًا في الأمن السيبراني وتطوير مواقع وأنظمة الويب.</span></p></div>
+    <div class="rv"><span class="hex"><svg class="ic"><use href="#i-cap"/></svg></span><p style="margin:0"><b data-i="e1">هندسة الأمن السيبراني</b><span data-i="e2">الكلية الجامعية للعلوم التطبيقية (UCAS)</span></p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+  <h2 class="rv" data-i="n_contact">تواصل معي</h2>
+  <p class="sub rv" data-i="c_sub">أخبرني عن فكرتك أو التحدي التقني الذي تواجهه، وسأرد عليك بأقرب وقت.</p>
+  <div class="contact">
+    <form id="f" class="rv" novalidate>
+      <label><span data-i="f_name">الاسم</span><input name="n" autocomplete="name" required></label>
+      <label><span data-i="f_mail">البريد الإلكتروني</span><input name="e" type="email" autocomplete="email" required></label>
+      <label><span data-i="f_msg">الرسالة</span><textarea name="m" required></textarea></label>
+      <input name="h" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button class="btn p" type="submit" data-i="f_send">أرسل الرسالة</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="clist rv">
+      <li><a href="tel:+972594793940"><svg class="ic"><use href="#i-phone"/></svg><span dir="ltr">+972 59 479 3940</span></a></li>
+      <li><a href="https://wa.me/972594793940" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp</span></a></li>
+      <li><a href="mailto:ashraflaila184@gmail.com"><svg class="ic"><use href="#i-mail"/></svg><span>ashraflaila184@gmail.com</span></a></li>
+      <li><a href="https://github.com/ashraflaila" target="_blank" rel="noopener"><svg class="ic"><use href="#i-git"/></svg><span>GitHub</span></a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=100004235432003" target="_blank" rel="noopener"><svg class="ic"><use href="#i-fb"/></svg><span>Facebook</span></a></li>
+      <li><a href="https://www.instagram.com/ashrafabulila/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg><span>Instagram</span></a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer><svg viewBox="0 0 400 440" aria-hidden="true"><use href="#logo"/></svg><span data-i="foot">© 2026 المهندس أشرف أبو ليلة. جميع الحقوق محفوظة.</span></footer>
+
+<script>
+const D={
+  ar:{
+    n_home:"الرئيسية",n_about:"نبذة عني",n_contact:"تواصل معي",cta:"تواصل معي",back:"فريق VANGUARD",
+    chip:"قائد فريق VANGUARD",name:"المهندس أشرف أبو ليلة",role:"مهندس أمن سيبراني ومطوّر ويب",
+    lead:"أدرس كيف تنهار الأنظمة لأساعد في بناء أنظمة أقوى. اهتمامي في الأمن السيبراني واختبار الاختراق وتطوير البرمجيات.",
+    a1:"مهندس أمن سيبراني، أمتلك أساسًا في الشبكات وتطوير البرمجيات.",
+    a2:"أطوّر مهاراتي في اختبار الاختراق وتطوير الويب الآمن، وأبحث عن فرص تدريب وعمل في مجال الأمن السيبراني.",
+    a3:"وهدفي القادم الجمع بين الأمن والذكاء الاصطناعي.",int:"الاهتمامات",
+    l1:"قائد فريق VANGUARD",l2:"أقود فريقًا متخصصًا في الأمن السيبراني وتطوير مواقع وأنظمة الويب.",
+    e1:"هندسة الأمن السيبراني",e2:"الكلية الجامعية للعلوم التطبيقية (UCAS)",
+    c_sub:"أخبرني عن فكرتك أو التحدي التقني الذي تواجهه، وسأرد عليك بأقرب وقت.",
+    f_name:"الاسم",f_mail:"البريد الإلكتروني",f_msg:"الرسالة",f_send:"أرسل الرسالة",
+    sending:"جارٍ الإرسال...",
+    err:"يرجى تعبئة جميع الحقول وكتابة بريد إلكتروني صحيح.",
+    ok:"وصلت رسالتك، سأتواصل معك قريبًا.",
+    fail:"تعذّر إرسال الرسالة. حاول مرة أخرى أو راسلني على ashraflaila184@gmail.com.",
+    foot:"© 2026 المهندس أشرف أبو ليلة. جميع الحقوق محفوظة."
+  },
+  en:{
+    n_home:"Home",n_about:"About",n_contact:"Contact",cta:"Contact me",back:"VANGUARD Team",
+    chip:"Team Leader, VANGUARD",name:"Eng. Ashraf Abu Laila",role:"Cybersecurity Engineer & Web Developer",
+    lead:"I study how systems break so I can help build ones that don’t. My focus is cybersecurity, penetration testing and software development.",
+    a1:"I’m a Cybersecurity Engineer with a foundation in networking and software development.",
+    a2:"I’m building my skills in penetration testing and secure web development, and I’m looking for internship and job opportunities in cybersecurity.",
+    a3:"Next, I want to combine security with artificial intelligence.",int:"Interests",
+    l1:"Team Leader, VANGUARD",l2:"I lead a team specialized in cybersecurity and web development.",
+    e1:"Cybersecurity Engineering",e2:"University College of Applied Sciences (UCAS)",
+    c_sub:"Tell me about your idea or the technical challenge you face, and I’ll reply as soon as possible.",
+    f_name:"Name",f_mail:"Email",f_msg:"Message",f_send:"Send message",
+    sending:"Sending...",
+    err:"Please fill in all fields with a valid email.",
+    ok:"Message received. I’ll get back to you soon.",
+    fail:"Could not send your message. Please try again or email ashraflaila184@gmail.com.",
+    foot:"© 2026 Eng. Ashraf Abu Laila. All rights reserved."
+  }
+};
+let L="en";try{const s=localStorage.getItem("site-language")||(localStorage.getItem("lang")==="en"?"en":null);if(s==="ar"||s==="en")L=s}catch(e){}
+const $=s=>[...document.querySelectorAll(s)];
+
+function apply(){
+  const t=D[L],h=document.documentElement;
+  h.lang=L;h.dir=L==="ar"?"rtl":"ltr";
+  $("[data-i]").forEach(el=>el.textContent=t[el.dataset.i]);
+  const h1=document.getElementById("h1");
+  h1.innerHTML=t.name.split(" ").map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(" ");
+  document.getElementById("lang").textContent=L==="ar"?"EN":"عربي";
+  document.title=t.name+" | "+t.chip;
+  document.querySelector("nav").setAttribute("aria-label",L==="ar"?"القائمة الرئيسية":"Main menu");
+  document.getElementById("msg").textContent="";
+  try{localStorage.setItem("site-language",L)}catch(e){}
+}
+document.getElementById("lang").onclick=()=>{L=L==="ar"?"en":"ar";apply()};
+
+document.getElementById("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  const f=e.target,m=document.getElementById("msg"),bt=f.querySelector("button"),t=D[L],
+  ok=f.n.value.trim()&&f.m.value.trim()&&/^\S+@\S+\.\S+$/.test(f.e.value);
+  if(!ok){m.className="msg err";m.textContent=t.err;return}
+  if(f.h.value)return;
+  const lbl=bt.textContent;bt.disabled=true;bt.textContent=t.sending;m.className="msg";m.textContent="";
+  fetch("https://formsubmit.co/ajax/ashraflaila184@gmail.com",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({name:f.n.value.trim(),email:f.e.value.trim(),message:f.m.value.trim(),_subject:"رسالة جديدة من صفحة المهندس أشرف - VANGUARD",_template:"table",_captcha:"false"})
+  })
+  .then(r=>r.json().then(d=>{if(!r.ok||!(d.success===true||d.success==="true"))throw 0}))
+  .then(()=>{m.className="msg ok";m.textContent=t.ok;f.reset()})
+  .catch(()=>{m.className="msg err";m.textContent=t.fail})
+  .then(()=>{bt.disabled=false;bt.textContent=lbl});
+});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("v");io.unobserve(x.target)}}),{threshold:.15});
+$(".rv").forEach((e,i)=>{e.style.setProperty("--d",(i%4)*.1+"s");io.observe(e)});
+
+const hd=document.querySelector("header"),pg=document.getElementById("pg"),ln=$("nav a[href^='#']");
+addEventListener("scroll",()=>{
+  hd.classList.toggle("sc",scrollY>20);
+  pg.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+},{passive:true});
+
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)ln.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+$("section[id]").forEach(s=>so.observe(s));
+
+const au=document.getElementById("aura"),tl=document.getElementById("tilt");
+document.addEventListener("mousemove",e=>{
+  if(au)au.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  if(tl)tl.style.transform=`perspective(800px) rotateY(${(e.clientX/innerWidth-.5)*8}deg) rotateX(${(.5-e.clientY/innerHeight)*6}deg)`;
+},{passive:true});
+document.addEventListener("mouseleave",()=>{if(tl)tl.style.transform=""});
+
+(function(){
+  const c=document.getElementById("net");if(!c)return;
+  const x=c.getContext("2d"),hero=c.parentNode,dpr=Math.min(devicePixelRatio||1,2),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let N=[],W,H,mx=-999,my=-999,run=true;
+  function size(){
+    const r=hero.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.min(70,Math.round(W*H/15000));N=[];
+    for(let i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.4+.8});
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);const L=130;
+    for(let i=0;i<N.length;i++){
+      const a=N[i];
+      if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+      for(let j=i+1;j<N.length;j++){
+        const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<L){x.strokeStyle=`rgba(139,92,246,${(1-d/L)*.38})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+      }
+      const d=Math.hypot(a.x-mx,a.y-my);
+      if(d<170){x.strokeStyle=`rgba(255,123,0,${(1-d/170)*.55})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}
+      x.fillStyle=d<170?"rgba(255,150,40,.9)":"rgba(190,170,255,.65)";x.beginPath();x.arc(a.x,a.y,a.r,0,6.283);x.fill();
+    }
+    if(run&&!still)requestAnimationFrame(draw);
+  }
+  size();draw();
+  addEventListener("resize",()=>{size();if(still)draw()});
+  hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+  hero.addEventListener("mouseleave",()=>{mx=my=-999});
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run&&!still){run=true;draw()}run=v}).observe(hero);
+})();
+
+apply();
+</script>
+</body>
+</html>
